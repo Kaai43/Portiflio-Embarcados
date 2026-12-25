@@ -19,6 +19,7 @@ const CABECALHOS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
+  'Cross-Origin-Resource-Policy': 'same-origin',
   'Cache-Control': 'no-store',
 };
 
@@ -30,6 +31,10 @@ function responder(res, codigo, corpo, tipo = 'text/plain; charset=utf-8') {
 export function criarServidor() {
   return createServer((req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return responder(res, 405, 'Método não permitido');
+    // Anti DNS rebinding: só aceita o Host do próprio servidor local.
+    const porta = req.socket.localPort;
+    if (![`127.0.0.1:${porta}`, `localhost:${porta}`].includes(req.headers.host)) return responder(res, 403, 'Acesso negado');
+    if (req.headers['sec-fetch-site'] === 'cross-site') return responder(res, 403, 'Acesso negado');
     let caminho;
     try { caminho = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { return responder(res, 400, 'Requisição inválida'); }
     if (caminho.includes('\0') || caminho.split(/[\\/]/).includes('..')) return responder(res, 403, 'Acesso negado');

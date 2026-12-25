@@ -30,7 +30,9 @@ function mapear(e) {
     case 'PostToolUse':
     case 'PostToolUseFailure': {
       const nome = e.tool_name || 'ferramenta';
-      const det = ti.file_path || ti.command || ti.pattern || ti.description || ti.subagent_type || ti.path || '';
+      // Privacidade: nunca grava comandos brutos; caminhos viram só o nome do arquivo.
+      const caminho = String(ti.file_path || ti.path || '').split(/[\\/]/).pop();
+      const det = caminho || ti.pattern || ti.description || ti.subagent_type || '';
       return [(ev === 'PostToolUseFailure' ? 'Falha: ' : '') + nome, det];
     }
     case 'SubagentStart': return ['Subagente iniciado', e.agent_type || e.agent_id || ''];
