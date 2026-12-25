@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src 'self'; media-src 'self' file: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Visualizador 3D local do projeto de óculos escuros assistivos para pessoas cegas.">
+  <title>Óculos assistivos — visualizador do projeto</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/visualizador.js" defer></script>
+  <script src="js/oculos3d.js" type="module"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div>
+      <p class="sobre">Portfólio Embarcados · Nome do Autor</p>
+      <h1>Óculos assistivos</h1>
+    </div>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#conteudo">Início</a>
+      <a href="#t-comp">Componentes</a>
+      <a href="#t-sim">Simulador</a>
+      <a href="#t-prox">Próximos passos</a>
+      <a href="progresso.html">Progresso</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="palco" aria-labelledby="t-modelo">
+      <h2 id="t-modelo" class="so-leitor">Modelo 3D</h2>
+      <div class="cena" id="cena" tabindex="0" role="group" aria-label="Óculos em 3D. Setas giram, mais e menos aproximam. Os componentes também estão na lista ao lado.">
+        <p class="aviso" id="aviso-3d" role="status">Carregando o modelo 3D…</p>
+      </div>
+      <noscript><p class="selo">Ative o JavaScript e abra o site com "npm start".</p></noscript>
+      <div class="barra">
+        <button type="button" id="btn-camadas" aria-pressed="false">Camadas</button>
+        <label class="explodir" for="explodir">Explodir <input type="range" id="explodir" min="0" max="100" value="0"></label>
+        <button type="button" id="btn-pausa" aria-pressed="true">Rotação automática</button>
+        <button type="button" id="btn-vista">Vista inicial</button>
+      </div>
+      <div class="barra">
+        <div role="group" aria-label="Cor da armação" class="cores" id="cores"></div>
+        <span class="cor-nome" id="cor-nome">Preto brilhante</span>
+      </div>
+      <p class="selo">Modelo 3D procedural (referência de forma) — substituível por .glb. Arraste para girar, role para aproximar, clique numa peça. As lentes escuras só protegem do sol.</p>
+    </section>
+
+    <section class="cartao painel" aria-labelledby="t-comp">
+      <h2 id="t-comp">Componentes</h2>
+      <p class="dica">Selecione para isolar a peça. Setas navegam, Esc limpa.</p>
+      <ul class="lista" id="lista"></ul>
+      <div class="detalhe" id="detalhe" role="status">Nenhum componente selecionado.</div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-sim">
+      <h2 id="t-sim">Aproximação da parede</h2>
+      <label for="distancia">Distância da parede: <strong id="dist-txt">1,5 m</strong></label>
+      <input type="range" id="distancia" min="0.2" max="3" step="0.1" value="1.5">
+      <div class="trilha" id="trilha" aria-hidden="true">
+        <span class="marcador" id="marcador">Óculos</span>
+        <span class="parede">Parede</span>
+      </div>
+      <p>Vibração: <strong id="vib-txt">nenhuma</strong></p>
+      <meter id="vib-barra" min="0" max="100" value="0" aria-label="Intensidade da vibração em porcentagem"></meter>
+      <p class="haptico-demo"><span class="haptico" id="haptico-demo" aria-hidden="true"></span> Pulsação dos motores nas hastes</p>
+      <button type="button" id="btn-som" aria-pressed="false">Alerta sonoro (bipes)</button>
+      <p id="status" class="frase"></p>
+      <p id="anuncio" role="status" class="so-leitor"></p>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-prox">
+      <h2 id="t-prox">Próximos passos</h2>
+      <ol>
+        <li>Protótipo com ESP32-S3 em protoboard.</li>
+        <li>Escolha dos sensores de distância (ToF e ultrassom) e teste de alcance.</li>
+        <li>Motores de vibração LRA e driver háptico.</li>
+        <li>Áudio: alto-falante direcional ou condução óssea.</li>
+        <li>Bateria, carregamento USB-C e autonomia.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="rodape"><p>Uso pessoal e local. Nenhum dado sai deste computador.</p></footer>
+</body>
+</html>

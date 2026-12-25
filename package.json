@@ -1,0 +1,12 @@
+{
+  "name": "visualizador-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visualizador 3D local — óculos assistivo para cegos",
+  "scripts": {
+    "start": "node scripts/servir.mjs",
+    "progresso": "node scripts/progresso.mjs show",
+    "seguranca": "node scripts/check-security.mjs"
+  }
+}

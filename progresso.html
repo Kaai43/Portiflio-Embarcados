@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src 'self'; media-src 'self' file: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Progresso — Visualizador 3D</title>
+  <link rel="stylesheet" href="progresso.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <p class="sobretitulo">Painel de progresso</p>
+      <h1 id="projeto">Visualizador 3D</h1>
+      <p id="descricao" class="desc"></p>
+    </div>
+    <nav aria-label="Navegação"><a class="botao" href="index.html">← Voltar ao visualizador</a></nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="t-geral" class="cartao destaque">
+      <h2 id="t-geral">Progresso geral</h2>
+      <div class="geral">
+        <p class="pct"><span id="pct">0%</span> <small id="contagem">0 de 7 etapas</small></p>
+        <div id="barra" class="barra" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barra-fill"></span></div>
+      </div>
+      <dl class="grade">
+        <div><dt>Etapa atual</dt><dd id="etapa-atual">—</dd></div>
+        <div><dt>Agente</dt><dd id="agente">—</dd></div>
+        <div><dt>Modelo</dt><dd id="modelo">—</dd></div>
+        <div><dt>Rodadas de revisão</dt><dd id="rodadas">0</dd></div>
+        <div><dt>Testes de segurança</dt><dd id="seguranca">—</dd></div>
+        <div><dt>Atualizado em</dt><dd id="atualizado">—</dd></div>
+      </dl>
+      <p id="detalhe" class="detalhe" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="t-vivo" class="cartao">
+      <h2 id="t-vivo">Atividade ao vivo</h2>
+      <p id="vivo" class="vivo" role="status" aria-live="polite">Sem atividade registrada.</p>
+    </section>
+
+    <section aria-labelledby="t-linha" class="cartao">
+      <h2 id="t-linha">Etapas</h2>
+      <ol id="etapas" class="etapas"></ol>
+    </section>
+
+    <section aria-labelledby="t-regras" class="cartao">
+      <h2 id="t-regras">Regras do fluxo</h2>
+      <ul class="regras">
+        <li>Revisão A e B são somente leitura; sem achado crítico/alto em aberto para avançar.</li>
+        <li>No máximo 3 rodadas de correção; depois, escalar ao usuário.</li>
+        <li>Testes de segurança só começam com Revisão A e B concluídas.</li>
+        <li>Validação final confere critérios de aceite e entrega o resumo.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-hist" class="cartao">
+      <h2 id="t-hist">Histórico</h2>
+      <ul id="historico" class="historico"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape"><p>Local e privado · sem dados externos.</p></footer>
+  <script src="js/progresso-painel.js"></script>
+</body>
+</html>
